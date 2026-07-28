@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Mechanic — We're Hiring</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --page:#eef1f6;
+    --brand:#e8641b;
+    --brand-dark:#c4520f;
+    --ink:#0f172a;
+    --muted:#64748b;
+    --line:#e6eaf0;
+    --ok:#16a34a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--page);color:var(--ink);
+    min-height:100vh;display:flex;justify-content:center;padding:24px 12px;
+  }
+  .app{
+    width:100%;max-width:440px;background:var(--bg);border:1px solid var(--line);
+    border-radius:20px;overflow:hidden;
+    box-shadow:0 20px 50px rgba(15,23,42,.14),0 2px 6px rgba(15,23,42,.05);
+  }
+
+  /* Header */
+  .head{padding:24px 24px 22px;background:linear-gradient(135deg,var(--brand),#f2924f);color:#fff}
+  .head .brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800}
+  .head .brand .logo{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:17px}
+  .head h1{font-size:24px;font-weight:800;line-height:1.2;margin:16px 0 6px}
+  .head p{font-size:13.5px;opacity:.92;line-height:1.5}
+
+  .body{padding:24px}
+
+  .section{margin-bottom:24px}
+  .section:last-child{margin-bottom:0}
+  .stitle{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+  /* Bonus card */
+  .bonus{background:var(--ink);border-radius:16px;padding:18px;color:#fff;position:relative;overflow:hidden}
+  .bonus::after{content:"";position:absolute;top:-40px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(232,100,27,.5),transparent 70%)}
+  .bonus .bh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#ffb887;position:relative}
+  .bonus .bv{font-size:30px;font-weight:800;margin:8px 0 2px;position:relative}
+  .bonus .bv small{font-size:14px;font-weight:700;color:#cbd5e1}
+  .bonus .bsub{font-size:12.5px;color:#aab4c5;line-height:1.5;position:relative}
+  .bonus .badge{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:800;background:var(--brand);color:#fff;padding:6px 11px;border-radius:999px;position:relative}
+
+  /* Steps */
+  .steps{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .steps li{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink)}
+  .steps li .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+
+  /* Perks list */
+  .perks{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .perks li{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.45}
+  .perks li .ic{flex-shrink:0;width:22px;height:22px;border-radius:7px;background:#eafaf0;color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:1px}
+  .perks li b{font-weight:750}
+  .perks li span.d{color:var(--muted);font-size:12.5px;display:block;margin-top:1px}
+
+  /* CTA */
+  .cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;cursor:pointer;
+       text-align:center;background:var(--brand);color:#fff;font-size:16px;font-weight:800;
+       padding:16px;border-radius:14px;text-decoration:none;transition:background .2s,transform .1s;
+       box-shadow:0 6px 16px rgba(232,100,27,.32)}
+  .cta:hover{background:var(--brand-dark)}
+  .cta:active{transform:scale(.98)}
+  .cta.done{background:var(--ok);box-shadow:0 6px 16px rgba(22,163,74,.32);cursor:default}
+  .cta .check{display:none;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);
+       align-items:center;justify-content:center;font-size:13px;font-weight:900}
+  .cta.done .check{display:flex}
+  .ctahint{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
+
+  .foot{padding:0 24px 22px}
+  .disclaimer{font-size:11px;color:#94a3b8;line-height:1.5;text-align:center}
+</style>
+</head>
+<body>
+  <div class="app">
+
+    <div class="head">
+      <div class="brand"><span class="logo">🔧</span> AutoWorks Garage</div>
+      <h1>Car Mechanic Wanted</h1>
+      <p>Join our workshop team. No experience needed — we'll train you from day one.</p>
+    </div>
+
+    <div class="body">
+
+      <!-- Financial bonus -->
+      <div class="section">
+        <div class="stitle">Special bonus · Ages 18–23</div>
+        <div class="bonus">
+          <div class="bh">🎁 Young Starter Bonus</div>
+          <div class="bv">up to $1,500 <small>on top of your salary</small></div>
+          <div class="bsub">
+            A one-time financial bonus for new hires aged 18 to 23. It's paid in two parts:
+            half after your first month, the other half once you complete 6 months with us —
+            simply for starting your career and sticking with it.
+          </div>
+          <span class="badge">Eligible if you're 18–23</span>
+        </div>
+      </div>
+
+      <!-- How the bonus works -->
+      <div class="section">
+        <div class="stitle">How the bonus works</div>
+        <ul class="steps">
+          <li><span class="n">1</span> Get hired and confirm you're between 18 and 23 years old.</li>
+          <li><span class="n">2</span> Receive up to $750 after completing your first month.</li>
+          <li><span class="n">3</span> Get up to $750 more after 6 months on the team.</li>
+        </ul>
+      </div>
+
+      <!-- Ideal candidate -->
+      <div class="section">
+        <div class="stitle">Our ideal candidate</div>
+        <ul class="perks">
+          <li><span class="ic">✓</span><div><b>No experience required</b><span class="d">We're happy to take you on with zero background.</span></div></li>
+          <li><span class="ic">✓</span><div><b>We train you ourselves</b><span class="d">Learn hands-on from experienced mechanics on the job.</span></div></li>
+          <li><span class="ic">✓</span><div><b>Shift schedule</b><span class="d">Flexible rotating shifts — days and evenings.</span></div></li>
+          <li><span class="ic">✓</span><div><b>Reliable & eager to learn</b><span class="d">Show up on time, be curious, and grow with us.</span></div></li>
+          <li><span class="ic">✓</span><div><b>Good with your hands</b><span class="d">Enjoy fixing things and working with tools.</span></div></li>
+        </ul>
+      </div>
+
+      <!-- CTA -->
+      <div class="section">
+        <button class="cta" id="applyBtn"><span class="check">✓</span><span class="lbl">Apply now</span></button>
+        <div class="ctahint">Or call us at (000) 123-4567</div>
+      </div>
+
+    </div>
+
+    <div class="foot">
+      <p class="disclaimer">Bonus applies to new hires aged 18–23 and is subject to completing the stated employment periods. Terms may vary.</p>
+    </div>
+
+  </div>
+
+<script>
+  const applyBtn = document.getElementById('applyBtn');
+  applyBtn.addEventListener('click', () => {
+    if(applyBtn.classList.contains('done')) return;
+    applyBtn.classList.add('done');
+    applyBtn.querySelector('.lbl').textContent = 'Application sent';
+  });
+</script>
+</body>
+</html>
